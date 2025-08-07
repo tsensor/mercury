@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpaca Trading Bot</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Alpaca Trading Bot</h1>
+
+    <h2>Account Information</h2>
+    {% if account_info.error %}
+        <p class="error">Error: {{ account_info.error }}</p>
+        <p>Please make sure you have set your API keys in the backend/config.py file.</p>
+    {% else %}
+        <p><b>Buying Power:</b> {{ account_info.buying_power }}</p>
+        <p><b>Portfolio Value:</b> {{ account_info.portfolio_value }}</p>
+        <p><b>Status:</b> {{ account_info.status }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>New Trade</h2>
+    <form action="/trade" method="post">
+        <label for="trade_command">Enter your trade command:</label><br>
+        <input type="text" id="trade_command" name="trade_command" size="80" placeholder="e.g., buy 10 AAPL limit at 150.50"><br><br>
+        <input type="submit" value="Submit Trade">
+    </form>
+
+    <hr>
+
+    <h2>Recent Orders</h2>
+    <table>
+        <tr>
+            <th>Symbol</th>
+            <th>Qty</th>
+            <th>Side</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Submitted At</th>
+        </tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.symbol }}</td>
+            <td>{{ order.qty }}</td>
+            <td>{{ order.side }}</td>
+            <td>{{ order.order_type }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.submitted_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
